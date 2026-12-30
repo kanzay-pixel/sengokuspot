@@ -3004,7 +3004,7 @@ L.marker(endPt, { icon: endIcon }).addTo(markersLayer).bindPopup(popupHtml);
       if (error) { showToast('エラー: ' + error.message); return; }
       allSpots = (data || []).filter(s => {
         const tags = Array.isArray(s.app_tags) ? s.app_tags : [];
-        return tags.includes('anime') || tags.includes('seichispot') || ANIME_CATS.has(s.category);
+        return tags.includes('sengoku');
       }).map(normalizeSpot);
 const welcomeCountEl = document.getElementById('welcomeSpotCount');
       if (welcomeCountEl) welcomeCountEl.textContent = allSpots.length;
@@ -3013,7 +3013,7 @@ const welcomeCountEl = document.getElementById('welcomeSpotCount');
       buildRegionTree();
       renderSpots();
       if (currentUser) { renderMyAccountStats(); renderMyPostsInAccount(); }
-      showToast(`聖地Spot 接続完了 (${allSpots.length}件)`);
+      showToast(`戦国Spot 接続完了 (${allSpots.length}件)`);
     }
 function initAddFormSelects() {
       document.getElementById('spotCat').innerHTML =
