@@ -3298,7 +3298,7 @@ if (!category) return alert('カテゴリーを選択してください');
       if (gmapUrl && /^https?:\/\//i.test(gmapUrl)) description += `\n__GMAP__:${gmapUrl}`;
       if (xPostUrl && /^https?:\/\//i.test(xPostUrl)) description += `\n__XPOST__:${xPostUrl}`;
 
-      const tags = ['anime', 'seichispot'];
+      const tags = ['sengoku'];
       if (global_pop) tags.push('global_pop');
       const sub_genre = document.getElementById('spotSubGenre')?.value || null;
       const payload = { title, category, subcategory, genre, sub_genre, prefecture, region: '日本', lat, lng, rain_ok, verified, near_station, caution: false, description, app_tags: tags, photo_url };
