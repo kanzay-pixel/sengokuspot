@@ -1692,68 +1692,48 @@
 
     const ADMIN_EMAILS = new Set(['kanzay@hotmail.com']);
 
-    const CATEGORIES = [
+ const CATEGORIES = [
       {
-        id: 'transit', icon: '🚉', name: '駅・踏切・交通',
-        img: 'images/cat-transit.jpeg',
-        help: '登場人物が利用する駅やホーム、名シーンの踏切・線路・バス停、道の駅や港などの交通スポットです。',
+        id: 'castle', icon: '🏯', name: '城跡・山城遺構',
+        help: '現存・復元天守や名城、石垣・土塁・堀切だけが残る山城・土の城などです。',
         subs: [
-          { id: 'station', icon: '🚉', name: '駅・ホーム・改札', help: '登場人物が待ち合わせや乗降に使う駅・ホーム・改札などです。' },
-          { id: 'crossing', icon: '🚦', name: '踏切・線路・バス停', help: '名シーンの踏切や線路沿い、バス停などの交通スポットです。' },
-          { id: 'transit_other', icon: '📍', name: 'その他（交通）', help: '空港・港・桟橋・道の駅・SA/PA・駐車場など、上記以外の交通・移動スポットです。' }
+          { id: 'castle_major', icon: '🏯', name: '現存・復元天守・名城', help: '天守や櫓が残る・復元されている名城（⬠ エリア推奨）。' },
+          { id: 'castle_yamajiro', icon: '⛰️', name: '山城・土の城（遺構のみ）', help: '堀切・土塁・曲輪などの遺構が残る山城（⬠ エリア・〰️ ライン推奨）。' },
+          { id: 'castle_stone', icon: '🧱', name: '石垣・石塁・城門跡', help: '往時の石垣や城門跡などの遺構スポット。' }
         ]
       },
       {
-        id: 'town', icon: '🛣️', name: '道・街並み・エリア',
-        img: 'images/cat-town.jpeg',
-        help: '交差点・歩道橋・階段・坂道や、商店街・路地裏などの街並みスポット（〰️ライン・⬡ゾーン推奨）です。',
+        id: 'battle', icon: '⚔️', name: '古戦場・陣跡・史跡',
+        help: '関ヶ原・長篠・桶狭間などの古戦場や、本陣・砦跡・供養塔などです。',
         subs: [
-          { id: 'intersection', icon: '🚸', name: '交差点・歩道橋・橋・道路', help: '新宿警察署裏交差点や渋谷スクランブル、歩道橋・橋・道路などの舞台です。' },
-          { id: 'stairs', icon: '🪜', name: '階段・坂道', help: '街中や高台・神社周辺など、作中の印象的な階段・坂道です。' },
-          { id: 'shopping_street', icon: '🏘️', name: '商店街・繁華街・路地', help: '作品の背景になった商店街や街区、路地裏などです。' },
-          { id: 'town_other', icon: '📍', name: 'その他（街角・ランドマーク）', help: '他のカテゴリーに当てはまらない街角・広場・モニュメント・記念碑などです。' }
+          { id: 'battlefield', icon: '⚔️', name: '古戦場・合戦跡', help: '合戦が行われた戦場跡。' },
+          { id: 'camp', icon: '🚩', name: '本陣・陣跡・砦跡', help: '武将が布陣した本陣・陣跡・砦跡。' },
+          { id: 'monument', icon: '🪨', name: '首塚・供養塔・碑', help: '合戦や武将にまつわる碑・供養塔・首塚。' }
         ]
       },
       {
-        id: 'building', icon: '🏫', name: '学校・建物・施設',
-        img: 'images/cat-building.jpeg',
-        help: '学校・図書館・商業施設・店舗、ライブハウス・水族館・文化・スポーツ施設、温泉・宿泊施設、公式ショップ・展示などです。',
+        id: 'busho', icon: '⛩️', name: '武将ゆかりの地・墓所',
+        help: '武将の墓・菩提寺、生誕地や屋敷跡、ゆかりの神社などです。',
         subs: [
-          { id: 'school', icon: '🏫', name: '学校・図書館・屋上', help: '高校・中学校・大学・図書館・体育館など。撮影時は迷惑にならないよう配慮してください。' },
-          { id: 'facility', icon: '🏢', name: '商業施設・店舗・外観', help: 'ビル・ショッピングモール・コンビニ・スーパー・書店・楽器店・ゲームセンター・コインランドリー・病院・施設の外観などです。' },
-          { id: 'leisure', icon: '🎸', name: 'ライブハウス・水族館・レジャー', help: 'ライブハウス・水族館・映画館・劇場・美術館・博物館・資料館・プラネタリウム・スポーツ施設・ボウリング場・プール・遊園地・動物園などです。' },
-          { id: 'onsen', icon: '♨️', name: '温泉・旅館・ホテル', help: '作中で登場・宿泊した旅館・ホテル・温泉施設・銭湯・サウナなどです。' },
-          { id: 'shop_collab', icon: '🎁', name: '公式ショップ・展示・パネル', help: 'キャラクターパネル・マンホール・スタンプ拠点・コラボ店舗・原作記念館などです。' },
-          { id: 'building_other', icon: '📍', name: 'その他（建物）', help: '上記以外の建物・ランドマークです。' }
+          { id: 'grave', icon: '🪦', name: '武将の墓・菩提寺', help: '武将や一族の墓所・菩提寺。' },
+          { id: 'residence', icon: '🏛️', name: '生誕地・屋敷跡・館', help: '生誕地や居館・屋敷の跡地。' },
+          { id: 'shrine_story', icon: '⛩️', name: 'ゆかりの神社・逸話スポット', help: '戦勝祈願や逸話が残る神社・寺・場所。' }
         ]
       },
       {
-        id: 'food', icon: '☕', name: 'カフェ・飲食・グルメ',
-        img: 'images/cat-food.jpeg',
-        help: '作中でキャラクターが訪れたカフェ・レストラン・食堂などの聖地グルメです。',
+        id: 'road', icon: '🛣️', name: '古道・峠・街道',
+        help: '軍用道・古道・峠（〰️ ライン推奨）や関所・宿場跡などです。',
         subs: [
-          { id: 'cafe', icon: '☕', name: 'カフェ・喫茶店・レストラン', help: '喫茶店、カフェ、ファミレス、スイーツ店などです。' },
-          { id: 'ramen', icon: '🍜', name: '食堂・ラーメン・居酒屋', help: '定食屋、ラーメン店、居酒屋、屋台などです。' },
-          { id: 'food_other', icon: '📍', name: 'その他（飲食）', help: 'パン屋・洋菓子店・テイクアウト専門店・自販機コーナーなど上記以外の飲食スポットです。' }
+          { id: 'old_road', icon: '〰️', name: '軍用道・古道・峠', help: '進軍や交易に使われた古道・峠。' },
+          { id: 'checkpoint', icon: '🚪', name: '関所跡・宿場跡', help: '街道の関所跡・宿場町の跡地。' }
         ]
       },
       {
-        id: 'shrine', icon: '⛩️', name: '神社・寺・歴史スポット',
-        img: 'images/cat-shrine.jpeg',
-        help: '定番舞台である神社・お寺・鳥居や、城跡・史跡などの歴史スポットです。',
+        id: 'museum', icon: '🏛️', name: '歴史資料館・スタンプ拠点',
+        help: '城郭・戦国資料館や、御城印・100名城スタンプの拠点です。',
         subs: [
-          { id: 'temple', icon: '⛩️', name: '神社・寺・鳥居・絵馬', help: '参拝や痛絵馬で人気の神社・寺院・鳥居などです。' },
-          { id: 'shrine_other', icon: '📍', name: 'その他（歴史）', help: '城跡・史跡・石碑などの歴史スポットです。' }
-        ]
-      },
-      {
-        id: 'nature', icon: '🏕️', name: '自然・湖・キャンプ場・公園',
-        img: 'images/cat-nature.jpeg',
-        help: '本栖湖 浩庵キャンプ場などのアウトドア聖地や、湖・海辺・灯台・公園・展望台です。',
-        subs: [
-          { id: 'camp_water', icon: '🏕️', name: 'キャンプ場・湖・川・海辺', help: '本栖湖 浩庵キャンプ場・湖畔・河川敷・海岸・灯台・防波堤などです。' },
-          { id: 'park_view', icon: '🌳', name: '公園・展望台・山・森', help: '作中でよく登場する公園、展望台、山頂、ハイキングコースなどです。' },
-          { id: 'nature_other', icon: '📍', name: 'その他（自然）', help: '上記以外の自然・絶景スポットです。' }
+          { id: 'history_museum', icon: '🏛️', name: '城郭・戦国資料館', help: '城や合戦の資料を展示する博物館・資料館。' },
+          { id: 'gojoin', icon: '📜', name: '御城印・スタンプ拠点', help: '御城印の販売や100名城・続100名城スタンプの設置場所。' }
         ]
       }
     ];
